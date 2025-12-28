@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For My Love ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ffe6f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #counter {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        #reward {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        #cake {
+            width: 300px;
+            cursor: pointer;
+        }
+
+        .love-text {
+            position: absolute;
+            color: red;
+            font-weight: bold;
+            animation: fadeUp 1.5s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-40px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="counter">Clicks: 0</div>
+    <div id="reward"></div>
+
+    <img id="cake" src="cake.png" alt="Cake">
+
+    <script>
+        let clicks = 0;
+
+        const rewards = {
+            10: "10 CLICKS YOU WON A KISS 💋 MWAH",
+            20: "20 CLICKS YOU WON TWO KISSES 💋💋 MWAH MWAH",
+            30: "30 CLICKS YOU WON A VOICE MESSAGE OF ME SAYING ANYTHING YOU WANT",
+            40: "40 CLICKS YOU WON YOU CAN REMOVE 3 GIRLS FROM MY FOLLOWING LIST",
+            50: "50 CLICKS YOU WON A VOICE MESSAGE WITH ONE OF MY SECRETS",
+            60: "60 CLICKS YOU WON A PIC OF ME WHENEVER U WANT",
+            70: "70 CLICKS YOU WON A VLOG OF MY DAY",
+            80: "80 CLICKS YOU WON A 100 ROBUX CARD: RBMDX8S5GSSYXWG6",
+            90: "90 CLICKS YOU WON A SHIRTLESS PICTURE OF ME ANYTIME YOU WANT",
+            100: "100 CLICKS YOU WON A SUSHI DINNER WITH YOUR HUSBAND 🍣 (IM PAYING)"
+        };
+
+        document.getElementById("cake").addEventListener("click", function(e) {
+            if (clicks >= 100) return;
+
+            clicks++;
+            document.getElementById("counter").innerText = "Clicks: " + clicks;
+
+            // I LOVE YOU text at click position
+            const text = document.createElement("div");
+            text.className = "love-text";
+            text.innerText = "I LOVE YOU";
+            text.style.left = e.pageX + "px";
+            text.style.top = e.pageY + "px";
+            document.body.appendChild(text);
+
+            setTimeout(() => text.remove(), 1500);
+
+            // Rewards
+            if (rewards[clicks]) {
+                document.getElementById("reward").innerText = rewards[clicks];
+            }
+        });
+    </script>
+
+</body>
+</html>
